@@ -1,8 +1,11 @@
 package dev.mani.productservice;
 
+import dev.mani.productservice.models.Category;
 import dev.mani.productservice.models.Product;
+import dev.mani.productservice.repositories.CategoryRepository;
 import dev.mani.productservice.repositories.ProductRepository;
 import dev.mani.productservice.repositories.projections.ProductTitleAndDesc;
+import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -16,6 +19,8 @@ class ProductServiceApplicationTests {
 	@Autowired
 	private ProductRepository productRepository;
 
+	@Autowired
+	private CategoryRepository categoryRepository;
 
 	@Test
 	void contextLoads() {
@@ -23,11 +28,15 @@ class ProductServiceApplicationTests {
 	}
 
 	@Test
+	@Transactional
 	public void commonTestMethod(){
 //		test2();
 //		test3();
-		test4();
+//		test4();
+//		testFetchTypes();
+		nPlusOneProblem();
 	}
+
 
 
 
@@ -58,6 +67,24 @@ class ProductServiceApplicationTests {
 	public void test4(){
 		ProductTitleAndDesc product = productRepository.getProductTitleAndDescById(1L);
 		System.out.println(product.getTitle() + " " + product.getDescription());
+	}
+
+	@Test
+	@Transactional
+	public void testFetchTypes(){
+        Optional<Category> categoryOptional = categoryRepository.findById(102L);
+		System.out.println(categoryOptional.get().getName());
+		 System.out.println(categoryOptional.get().getProducts());
+	}
+
+	public void nPlusOneProblem(){
+		List<Category> categories = categoryRepository.findAll();
+		for(Category category : categories){
+			List<Product> products = category.getProducts();
+			for(Product product : products){
+				System.out.println(product.getTitle() + " " + product.getDescription());
+			}
+		}
 	}
 
 
